@@ -88,14 +88,18 @@ h2{font-size:12.5px;text-transform:uppercase;letter-spacing:1.6px;color:var(--mu
 .topbar{display:flex;align-items:center;gap:12px;margin:4px 2px 14px;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
 .bar{flex:1;height:8px;background:rgba(255,255,255,.07);border-radius:8px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--gold2),var(--gold));box-shadow:0 0 12px rgba(232,195,122,.6);transition:width .5s cubic-bezier(.2,.8,.2,1)}
-.stage{position:relative;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;height:calc(100dvh - 270px - var(--st) - var(--sb));min-height:380px;perspective:1400px}
+.stage{position:relative;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;height:calc(100dvh - 215px - var(--st) - var(--sb));min-height:380px;perspective:1400px}
 .flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.85,.25,1.05);will-change:transform;touch-action:pan-y}
 .flip.flipped{transform:rotateY(180deg)}
+.face.front{transform:translateZ(1px);visibility:visible;transition:visibility 0s .22s}
+.flip.flipped .face.front{visibility:hidden}
+.face.back{visibility:hidden;transition:visibility 0s .22s}
+.flip.flipped .face.back{visibility:visible}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:26px;padding:22px 20px;
   border:1px solid var(--stroke);overflow:hidden;display:flex;flex-direction:column;
   background:linear-gradient(160deg,rgba(32,44,84,.92),rgba(13,19,40,.95));box-shadow:0 20px 60px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08)}
 .face.front::before{content:"";position:absolute;inset:-40% -40% auto auto;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(106,168,255,.18),transparent 70%)}
-.face.back{transform:rotateY(180deg);background:linear-gradient(160deg,rgba(40,34,22,.95),rgba(14,16,28,.97));border-color:rgba(232,195,122,.25)}
+.face.back{transform:rotateY(180deg) translateZ(1px);background:linear-gradient(160deg,rgba(40,34,22,.95),rgba(14,16,28,.97));border-color:rgba(232,195,122,.25)}
 .badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;letter-spacing:.4px;color:var(--muted);background:rgba(255,255,255,.06);padding:6px 10px;border-radius:999px;border:1px solid var(--stroke)}
 .badge.gold{color:var(--gold);border-color:rgba(232,195,122,.35)}
 .qwrap{flex:1;display:flex;flex-direction:column;justify-content:center;position:relative}
@@ -234,7 +238,6 @@ a{color:var(--gold)}
     <button class="round flipbtn" id="stFlip">Flip · ببینید</button>
     <button class="round ok" id="stGot" aria-label="Got it">✓</button>
   </div>
-  <div class="swipehint">Tap to flip · swipe → got it · ← again<br><span class="fa" style="text-align:center;display:block">برای چرخاندن ضربه بزنید · راست = بلد بودم · چپ = دوباره</span></div>
 </section>
 
 <!-- MOCK -->
@@ -245,13 +248,12 @@ a{color:var(--gold)}
     <div class="p glass r"><b id="mW">0</b><span id="mWl">wrong / 9</span></div>
   </div>
   <div class="dots" id="mDots"></div>
-  <div class="stage" id="mStage" style="height:calc(100dvh - 300px - var(--st) - var(--sb))"></div>
+  <div class="stage" id="mStage" style="height:calc(100dvh - 255px - var(--st) - var(--sb))"></div>
   <div class="actions">
     <button class="round no" id="mWrong" aria-label="I missed it">✕</button>
     <button class="round flipbtn" id="mFlip">Show answer</button>
     <button class="round ok" id="mRight" aria-label="I got it">✓</button>
   </div>
-  <div class="swipehint">Say it out loud in English, then flip and judge yourself.<br><span class="fa" style="text-align:center;display:block">اول با صدای بلند به انگلیسی جواب بدهید، بعد کارت را بچرخانید.</span></div>
 </section>
 
 <!-- MOCK RESULT -->
