@@ -96,6 +96,15 @@
     raf = parts.length ? requestAnimationFrame(loop) : 0;
     if (!raf) cx.clearRect(0, 0, cv.width, cv.height);
   }
+  const ROASTS = ["وات د فک داداش 😂", "خیلی اینبر اونبر میری 🙄"];
+  let lastRoast = -1;
+  function roast() {
+    let i; do { i = Math.floor(Math.random() * ROASTS.length); } while (ROASTS.length > 1 && i === lastRoast);
+    lastRoast = i;
+    document.querySelectorAll(".roast").forEach(e => e.remove());
+    const el = document.createElement("div"); el.className = "roast"; el.textContent = ROASTS[i];
+    document.body.appendChild(el); setTimeout(() => el.remove(), 1700);
+  }
   function floatText(t, color) {
     const el = document.createElement("div"); el.className = "float"; el.textContent = t; el.style.color = color;
     el.style.textShadow = `0 0 18px ${color}`; document.body.appendChild(el); setTimeout(() => el.remove(), 1000);
@@ -338,7 +347,7 @@
       sfx("good"); buzz(15); floatText(st.streak >= 3 ? `🔥 ${st.streak}` : "+1", "#3ddc97");
       if (st.streak > 0 && st.streak % 5 === 0) confetti(70, .3);
     } else {
-      st.streak = 0; sfx("bad"); buzz([30, 40, 30]);
+      st.streak = 0; sfx("bad"); buzz([30, 40, 30]); roast();
       st.deck.splice(st.i, 1); st.deck.splice(Math.min(st.deck.length, st.i + 3), 0, n);
     }
     if (st.i >= st.deck.length) return finishStudy();
@@ -350,7 +359,7 @@
     const learned = pool().filter(q => mastered(q.n)).length;
     $("stStage").innerHTML = `<div class="face" style="position:absolute;inset:0;align-items:center;justify-content:center;text-align:center">
       <div class="medal" style="width:110px;height:110px;font-size:52px">🏆</div>
-      <h3 style="font-size:28px;margin:18px 0 4px">Deck complete!</h3><div class="fa" style="text-align:center">آفرین! تمام شد</div>
+      <div style="margin-top:14px;font-size:26px">😎 <span class="finish-msg" style="margin:0">اخلاقته جور کو اول</span></div><h3 style="font-size:22px;margin:4px 0 4px">Deck complete!</h3>
       <p style="color:var(--muted)">Best streak 🔥 ${st.best}<br>Learned overall: <b style="color:var(--gold)">${learned} / ${pool().length}</b></p>
       <button class="btn goldbtn" id="doneBtn" style="max-width:260px">Continue</button></div>`;
     card = null;
@@ -384,7 +393,7 @@
   function answerMock(ok) {
     const n = mock.qs[mock.i]; mark(n, ok); mock.res.push(ok);
     if (ok) { mock.right++; sfx("good"); buzz(15); pop($("mR")); }
-    else { mock.wrong++; mock.missed.push(n); sfx("bad"); buzz([30, 40, 30]); pop($("mW")); }
+    else { mock.wrong++; mock.missed.push(n); sfx("bad"); buzz([30, 40, 30]); roast(); pop($("mW")); }
     $("mR").textContent = mock.right; $("mW").textContent = mock.wrong;
     mock.i++;
     if (mock.right >= mock.pass || mock.wrong >= mock.fail || mock.i >= mock.qs.length) return setTimeout(endMock, 250);
